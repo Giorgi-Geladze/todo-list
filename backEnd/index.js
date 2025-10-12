@@ -5,6 +5,7 @@ const mongoDB = require("./config/config")
 const cors = require("cors")
 require("dotenv").config()
 const ORIGIN = process.env.origin || "http://127.0.0.1:5500"
+const PORT = process.env.PORT || 3000;
 
 // app.use(cors()) // ეს ყველა პორტს დაუშვებს, ქვედა მხოლოდ ამ ერთს
 app.use(cors({origin: ORIGIN}))
@@ -19,7 +20,7 @@ app.use(express.json())
 app.use("/todoApp", todoRoutes)
 
 
-app.listen(process.env.port, ()=>{
-    console.log(`server is running on ${process.env.port}`);
+app.listen(PORT, ()=>{
+    console.log(`server is running on ${PORT}`);
     console.log(`everything is great!`)
 })
