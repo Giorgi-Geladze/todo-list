@@ -9,7 +9,7 @@ route.use(bodyparser.json())
 
 async function addtodo(req, res){
     try {
-        const value = req.body.inputvalue;
+        const value = req.body.text;
         const isCompleted = req.body.isCompleted;
         
         if (!value) console.log("input err");
