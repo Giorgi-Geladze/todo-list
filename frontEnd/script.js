@@ -1,5 +1,5 @@
-// const url = "http://localhost:3000/todoApp"
-const url = "https://todo-list-qdxl.onrender.com/todoApp"
+const url = "http://localhost:3000/todoApp" // for local
+// const url = "https://todo-list-qdxl.onrender.com/todoApp" // for remder.com
 
 const todoul = document.querySelector("#todoul")
 const checkbox = document.querySelector(".scales")
@@ -174,20 +174,22 @@ async function deletetodo(e, id) {
 
 deleteall.addEventListener("click", async(e)=>{
     e.preventDefault()
+    if(confirm("do you really want to delete all todos?")) {
+        try {
+            const response = await fetch(url, {
+                method: "DELETE"
+            })
 
-    try {
-        const response = await fetch(url, {
-            method: "DELETE"
-        })
-
-        todoul.innerHTML = ""
-        
-        getAlltodo()
-        
-        alert("all todos is deleted!")
-    } catch (error) {
-        console.log(error);
+            todoul.innerHTML = ""
+            
+            getAlltodo()
+            
+            alert("all todos is deleted!")
+        } catch (error) {
+            console.log(error);
+        }
     }
+
 })
 
 
