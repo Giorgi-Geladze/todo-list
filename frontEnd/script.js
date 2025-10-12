@@ -105,7 +105,7 @@ addbtn.addEventListener("click", async(e) => {
     //     alert("data succesfully added!")
     // }
     
-        todoinput.value = ""
+    todoinput.value = ""
     todoul.innerHTML = ""
 
     getAlltodo()
