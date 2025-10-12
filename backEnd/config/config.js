@@ -1,7 +1,7 @@
 const mongoose = require("mongoose")
 require("dotenv").config()
-const mongoURL = "mongodb://localhost:27017/todoApp";
-// const mongoURL = process.env.MONGOURL
+// const mongoURL = "mongodb://localhost:27017/todoApp";
+const mongoURL = process.env.MONGOURL
 
 const connectDB = async() => {
     try {
