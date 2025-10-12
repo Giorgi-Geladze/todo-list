@@ -1,0 +1,21 @@
+const express = require('express');
+const app = express();
+const todoRoutes = require("./routes/routes")
+const mongoDB = require("./config/config")
+const cors = require("cors")
+require("dotenv").config()
+
+// app.use(cors()) // ეს ყველა პორტს დაუშვებს, ქვედა მხოლოდ ამ ერთს
+app.use(cors({origin: process.env.origin}))
+
+mongoDB()
+
+app.use(express.json())
+
+app.use("/todoApp", todoRoutes)
+
+
+app.listen(process.env.port, ()=>{
+    console.log(`server is running on ${process.env.port}`);
+    console.log(`everything is great!`)
+})
