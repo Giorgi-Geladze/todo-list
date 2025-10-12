@@ -1,7 +1,0 @@
-node_modules
-.env
-.DS_Store
-timeDelayed.txt
-Project_Structure_from_w3school.txt
-backEnd/.env
-backEnd/node_modules
