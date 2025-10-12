@@ -7,7 +7,7 @@ require("dotenv").config()
 
 // app.use(cors()) // ეს ყველა პორტს დაუშვებს, ქვედა მხოლოდ ამ ერთს
 app.use(cors({
-  origin: "https://todo-frontend.onrender.com"
+  origin: "https://todo-list-1-bih6.onrender.com"
 }))
 
 mongoDB()
