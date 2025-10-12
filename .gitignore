@@ -3,3 +3,5 @@ node_modules
 .DS_Store
 timeDelayed.txt
 Project_Structure_from_w3school.txt
+backEnd/.env
+backEnd/node_modules
