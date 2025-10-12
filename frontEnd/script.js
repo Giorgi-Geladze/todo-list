@@ -1,6 +1,4 @@
-// const url = "http://localhost:3000/todoApp"
-const url = "https://todo-list-qdxl.onrender.com"
-
+const url = "http://localhost:3000/todoApp"
 
 const todoul = document.querySelector("#todoul")
 const checkbox = document.querySelector(".scales")
@@ -90,7 +88,7 @@ addbtn.addEventListener("click", async(e) => {
 
     let text = todoinput.value.trim()
     
-    if (inputvalue === '') return alert("input value is empty!")
+    if (text === '') return alert("input value is empty!")
 
     try {
         const response = await fetch(url, {

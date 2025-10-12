@@ -20,12 +20,14 @@ async function addtodo(req, res){
             isCompleted: isCompleted
         })
 
+        const response = newTodo
+
         await newTodo.save()
 
         res.json({
           status: "succes",
           message: "data succesfully saved",
-        //   data: response
+          data: response
         })
     } catch (error) {
         console.log(error);
@@ -46,7 +48,7 @@ async function getAlltodo(req, res) {
         res.status(200).json({
             status: "all todo has gotten",
             message: "all todo are succesfully has gotten",
-            // data: response
+            data: response
         })
 
     } catch (error) {
@@ -68,7 +70,7 @@ async function getAlltodoSorted(req, res) {
         res.status(200).json({
             status: "all todo has gotten",
             message: "all todo are succesfully has gotten",
-            // data: response
+            data: response
         })
 
     } catch (error) {
@@ -91,7 +93,7 @@ async function deletetodo(req, res) {
         res.status(200).json({
             status: "all todos is deleted!",
             message: "all todos is deleted!",
-            // data: response
+            data: response
         })
     } catch (error) {
         res.status(400).json({
@@ -110,7 +112,7 @@ async function deleteAlltodo(req, res) {
         res.status(200).json({
             status: "all todos is deleted!",
             message: "all todos is deleted!",
-            // data: response
+            data: response
         })
     } catch (error) {
         res.status(400).json({
@@ -135,7 +137,7 @@ async function completeToggle(req, res) {
         res.status(200).json({
             status: "toggle is done",
             message: "isCompelete toggle worked",
-            // data: response
+            data: response
         })
     } catch (error) {
         res.status(400).json({
@@ -160,7 +162,7 @@ async function edittodo(req, res) {
         res.status(200).json({
             status: "edited succesfully",
             message: "todo has been edited succesfully",
-            // data: response
+            data: response
         })
         } catch (error) {
         res.status(400).json({
