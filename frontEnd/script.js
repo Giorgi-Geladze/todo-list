@@ -1,5 +1,5 @@
-const url = "http://localhost:3000/todoApp" // for local
-// const url = "https://todo-list-qdxl.onrender.com/todoApp" // for remder.com
+// const url = "http://localhost:3000/todoApp" // for local
+const url = "https://todo-list-qdxl.onrender.com/todoApp" // for remder.com
 
 const todoul = document.querySelector("#todoul")
 const checkbox = document.querySelector(".scales")
