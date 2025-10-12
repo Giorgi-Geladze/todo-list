@@ -88,7 +88,7 @@ function dom(data) {
 addbtn.addEventListener("click", async(e) => {
     e.preventDefault()
 
-    let inputvalue = todoinput.value.trim()
+    let text = todoinput.value.trim()
     
     if (inputvalue === '') return alert("input value is empty!")
 
@@ -96,7 +96,7 @@ addbtn.addEventListener("click", async(e) => {
         const response = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ inputvalue })
+        body: JSON.stringify({ text })
     });
 
     // if (!response.ok) {
