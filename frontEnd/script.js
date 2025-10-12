@@ -1,4 +1,5 @@
-const url = "http://localhost:3000/todoApp"
+// const url = "http://localhost:3000/todoApp"
+const url = "https://todo-list-qdxl.onrender.com/todoApp"
 
 const todoul = document.querySelector("#todoul")
 const checkbox = document.querySelector(".scales")
