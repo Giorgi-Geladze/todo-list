@@ -214,3 +214,11 @@ body {
 .editinput {
     padding: 10px;
 }
+
+
+/* ---------- drag&drop ---------- */
+
+
+.dragging {
+    opacity: 0.5;
+}

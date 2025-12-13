@@ -15,9 +15,12 @@ async function addtodo(req, res){
         if (!value) console.log("input err");
          // throw new Error("input value couldn't get!");
 
+        const lastTodo = await todoSchema.findOne().sort({ order: -1 }); //! ეს ordering-ის დამატების გამო // ისე არ ჭირდება
+
         const newTodo = new todoSchema({
             text: value,
-            isCompleted: isCompleted
+            isCompleted: isCompleted,
+            order: lastTodo ? lastTodo.order + 1 : 0 //! ეს ordering-ის დამატების გამო // ისე არ ჭირდება
         })
 
         const response = newTodo
@@ -43,7 +46,9 @@ async function getAlltodo(req, res) {
     try {
         // const response = await todoSchema.find().sort({ text: 1 })
 
-        const response = await todoSchema.find()
+        // const response = await todoSchema.find() //! ეს ჩვეულებრივ შემთხვევაში
+
+        const response = await todoSchema.find().sort({ order: 1 }) //! ეს ordering-ის დამატების გამო
         
         res.status(200).json({
             status: "all todo has gotten",
@@ -172,5 +177,33 @@ async function edittodo(req, res) {
     }
 }
 
+async function saveNewOrder(req, res) {
+    try {
+        const { order } = req.body;
 
-module.exports = {addtodo, getAlltodo, deletetodo, deleteAlltodo, completeToggle, edittodo, getAlltodoSorted}
+        await Promise.all(
+            order.map((id, index) =>
+                todoSchema.findByIdAndUpdate(
+                    id,
+                    { order: index },
+                    { new: true }
+                )
+            )
+        );
+
+        res.status(200).json({
+            status: "success",
+            message: "order updated"
+        });
+    } catch (error) {
+        res.status(400).json({
+            status: "failed",
+            message: "order not changed",
+            error: error.message
+        });
+    }
+}
+
+
+
+module.exports = {addtodo, getAlltodo, deletetodo, deleteAlltodo, completeToggle, edittodo, getAlltodoSorted, saveNewOrder}

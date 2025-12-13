@@ -1,5 +1,5 @@
-// const url = "http://localhost:3000/todoApp" // for local
-const url = "https://todo-list-qdxl.onrender.com/todoApp" // for remder.com
+const url = "http://localhost:3000/todoApp" // for local
+// const url = "https://todo-list-qdxl.onrender.com/todoApp" // for remder.com
 
 const todoul = document.querySelector("#todoul")
 const checkbox = document.querySelector(".scales")
@@ -19,7 +19,6 @@ function dom(data) {
     todoli.className = `todoli${data.isCompleted ? " completed" : ""}`
     todoli.setAttribute("id", data._id)
     todoli.addEventListener("click", () => completeToggle(data._id, data.isCompleted))
-
 
 
     let textdiv = document.createElement("div")
@@ -125,7 +124,7 @@ async function getAlltodo() {
         data.data.forEach(element => {
             dom(element);
         });
-
+        enableDragAndDrop();
         
     } catch (error) {
         console.log(error);
@@ -292,3 +291,78 @@ const edit = {
     }
 }
 
+
+
+// ! ----------- drag&drop -----------------
+// todo -------- ეს ნაწილი -----------------
+// todo -------- სამწუხაროდ ---------------
+// todo -------- ჩემი არააა -----------------
+// todo -------- მზა ჩავამატე --------------
+
+
+
+let isDragging = false; // click vs drag ayrımı
+
+function makeDraggable(li) {
+    li.draggable = true;
+
+    li.addEventListener("dragstart", () => {
+        isDragging = true;
+        li.classList.add("dragging");
+    });
+
+    li.addEventListener("dragend", () => {
+        setTimeout(() => isDragging = false, 50); // click engellemek için kısa delay
+        li.classList.remove("dragging");
+        saveNewOrder(); // sıralamayı kaydet
+    });
+
+    // li.addEventListener("click", (e) => {
+    //     if (isDragging) return; // sürüklerken click’i yoksay
+    //     completeToggle(li.id, li.classList.contains("completed"));
+    // });
+}
+
+function enableDragAndDrop() {
+    const list = document.getElementById("todoul");
+
+    list.querySelectorAll("li").forEach(li => {
+        makeDraggable(li);
+    });
+
+    list.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        const draggingItem = list.querySelector(".dragging");
+        const afterElement = getDragAfterElement(list, e.clientY);
+
+        if (!afterElement) {
+            list.appendChild(draggingItem);
+        } else {
+            list.insertBefore(draggingItem, afterElement);
+        }
+    });
+}
+
+function getDragAfterElement(container, y) {
+    const draggableElements = [...container.querySelectorAll("li:not(.dragging)")];
+
+    return draggableElements.reduce((closest, child) => {
+        const box = child.getBoundingClientRect();
+        const offset = y - (box.top + box.height / 2);
+        if (offset < 0 && offset > closest.offset) {
+            return { offset: offset, element: child };
+        } else {
+            return closest;
+        }
+    }, { offset: Number.NEGATIVE_INFINITY, element: null }).element;
+}
+
+function saveNewOrder() {
+    const ids = [...document.querySelectorAll("#todoul li")].map(li => li.id);
+
+    fetch(`${url}/reorder`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ order: ids })
+    }).catch(err => console.log(err));
+}

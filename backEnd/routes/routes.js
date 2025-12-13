@@ -10,6 +10,7 @@ router.delete("/:id", todoController.deletetodo)
 router.delete("/", todoController.deleteAlltodo)
 router.patch("/:id/toggle", todoController.completeToggle)
 router.patch("/:id/edit", todoController.edittodo)
+router.patch("/reorder", todoController.saveNewOrder)
 
 
 module.exports = router
