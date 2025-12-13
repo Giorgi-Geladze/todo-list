@@ -1,7 +1,7 @@
-const url = process.env.URL === "production"
-    ? "https://todo-list-qdxl.onrender.com/todoApp"
-    : "http://localhost:3000/todoApp";
-
+const url = window.location.hostname.includes("localhost")
+    ? "http://localhost:3000/todoApp"
+    : "https://todo-list-qdxl.onrender.com/todoApp";
+    
 
 const todoul = document.querySelector("#todoul")
 const checkbox = document.querySelector(".scales")
