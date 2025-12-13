@@ -383,3 +383,14 @@ function getDragAfterElement(container, y) {
         }
     }, { offset: Number.NEGATIVE_INFINITY, element: null }).element;
 }
+
+function saveNewOrder() {
+    const ids = [...document.querySelectorAll("#todoul li")]
+        .map(li => li.id);
+
+    fetch(`${url}/reorder`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ order: ids })
+    }).catch(err => console.log(err));
+}

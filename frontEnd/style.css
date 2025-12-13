@@ -1,15 +1,25 @@
-body {
-    background-color: beige;
-    position: relative;
-    display: flex;
-    justify-content: center;
+/* ------------------ GLOBAL ------------------ */
+
+* {
+    box-sizing: border-box;
 }
 
+body {
+    background-color: beige;
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* ------------------ CONTAINER ------------------ */
+
 .container {
-    width: 60%;
+    width: 100%;
     max-width: 800px;
     min-height: 400px;
-    margin: 40px auto; /* otomatik yatay merkezleme + üst boşluk */
+    margin: 40px auto;
     padding: 20px;
     background-color: #fff;
     border-radius: 12px;
@@ -20,18 +30,18 @@ body {
 }
 
 
-/* ------------------ todoform */
-
+/* ------------------ TODO FORM ------------------ */
 
 .todoform {
     display: flex;
+    flex-wrap: wrap;
     gap: 10px;
     margin-bottom: 20px;
 }
 
 .todoform input {
     flex: 1;
-    width: 75%;
+    min-width: 200px;
     border: none;
     outline: none;
     padding-left: 10px;
@@ -45,7 +55,7 @@ body {
 }
 
 .todoform > button {
-    width: 100px;
+    min-width: 100px;
     height: 35px;
     border-radius: 5px;
     color: white;
@@ -72,70 +82,67 @@ body {
 }
 
 
-/* ------------------ sort button */
-
+/* ------------------ SORT CHECKBOX ------------------ */
 
 .checkboxform {
-  background-color: #0091df;
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-left: auto;
-  width: 100px;
-  height: 35px;
-  border: 1px solid black;
-  border-radius: 5px;
-  font-size: larger;
-  position: relative;
-  transition: background-color ease-in-out 0.2s;
+    background-color: #0091df;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    width: 100px;
+    height: 35px;
+    border: 1px solid black;
+    border-radius: 5px;
+    font-size: larger;
+    transition: background-color ease-in-out 0.2s;
 }
 
 .checkboxform:hover {
-  background-color: #0544d8;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    background-color: #0544d8;
 }
 
 .checkboxform label {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  height: 100%;
-  cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
 }
 
 .checkboxform input[type="checkbox"] {
-  cursor: pointer;
-  width: 18px;
-  height: 18px;
-  accent-color: white; /* beyaz tik */
+    cursor: pointer;
+    width: 18px;
+    height: 18px;
+    accent-color: white;
 }
 
 
-/* ------------------ todolist */
-
+/* ------------------ TODO LIST ------------------ */
 
 .todolist {
     display: flex;
-    position: relative;
-    justify-content: space-around;
-    gap: 10px;
+    justify-content: center;
 }
 
 #todoul {
     list-style: none;
     padding: 0;
     margin: 0;
-    width: 95%;
+    width: 100%;
 }
+
+
+/* ------------------ TODO ITEM ------------------ */
 
 .todoli {
     font-size: large;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
+    flex-direction: column;          /* mobile default */
+    gap: 10px;
     width: 100%;
     padding: 10px 12px;
     margin-bottom: 10px;
@@ -143,6 +150,7 @@ body {
     border-radius: 8px;
     box-shadow: 0 2px 6px rgba(0,0,0,0.05);
     transition: transform 0.1s, box-shadow 0.2s;
+    touch-action: none;              /* mobile drag */
 }
 
 .todoli:hover {
@@ -150,13 +158,24 @@ body {
     box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }
 
+
+/* ------------------ TODO TEXT ------------------ */
+
+.textvalue {
+    word-break: break-word;
+}
+
+
+/* ------------------ BUTTON GROUP ------------------ */
+
 .libtn {
     display: flex;
+    flex-wrap: wrap;
     gap: 10px;
 }
 
 .todoli > .libtn > button {
-    width: 85px;
+    min-width: 85px;
     height: 30px;
     color: white;
     border-radius: 5px;
@@ -166,59 +185,61 @@ body {
     transition: background-color 0.2s;
 }
 
-.todoli > .libtn > .editbtn {
-    background-color: #0091df
-}
+.editbtn { background-color: #0091df; }
+.deletebtn { background-color: #f44336; }
+.savebtn { background-color: #40ff00; }
+.cancelbtn { background-color: #d0190c; }
 
-.todoli > .libtn > .deletebtn {
-    background-color: #f44336;
-}
-
-.todoli > .libtn > .savebtn {
-    background-color: #40ff00
-}
-
-.todoli > .libtn > .cancelbtn {
-    background-color: #d0190c;
-}
-
-.todoli > .libtn > .editbtn:hover {
-    background-color: #0544d8;
-}
-
-.todoli > .libtn > .deletebtn:hover {
-    background-color: #b73b32;
-}
-
-.todoli > .libtn > .savebtn:hover {
-    background-color: #00b51e;
-}
-
-.todoli > .libtn > .cancelbtn:hover {
-    background-color: #900a00;
-}
+.editbtn:hover { background-color: #0544d8; }
+.deletebtn:hover { background-color: #b73b32; }
+.savebtn:hover { background-color: #00b51e; }
+.cancelbtn:hover { background-color: #900a00; }
 
 
-/* todoli toggle */
+/* ------------------ COMPLETED ------------------ */
 
 .completed {
     background-color: rgb(219, 219, 219);
 }
 
 .completed .textvalue {
-  text-decoration: line-through;
+    text-decoration: line-through;
 }
 
-/* edit mode */
+
+/* ------------------ EDIT MODE ------------------ */
 
 .editinput {
     padding: 10px;
+    width: 100%;
 }
 
 
-/* ---------- drag&drop ---------- */
-
+/* ------------------ DRAG ------------------ */
 
 .dragging {
     opacity: 0.5;
+}
+
+
+/* ------------------ DESKTOP ONLY ------------------ */
+
+@media (min-width: 768px) {
+    body {
+        margin: 8px;
+        padding: 8px;
+    }
+    .todoli {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: 100%;
+        margin: 10px;
+        padding: 5px;
+    }
 }
