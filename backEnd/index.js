@@ -9,10 +9,10 @@ const PORT = process.env.PORT || 3000;
 const mongoURL = process.env.MONGOURL || "mongodb://localhost:27017/todoApp";
 
 // app.use(cors()) // ეს ყველა პორტს დაუშვებს, ქვედა მხოლოდ ამ ერთს
-app.use(cors({origin: ORIGIN}))
-// app.use(cors({
-//   origin: "https://todo-list-1-bih6.onrender.com"
-// }))
+// app.use(cors({origin: ORIGIN}))
+app.use(cors({
+  origin: "https://todo-list-1-bih6.onrender.com"
+}))
 
 mongoDB()
 
