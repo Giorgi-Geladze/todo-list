@@ -5,13 +5,13 @@ const mongoDB = require("./config/config")
 const cors = require("cors")
 require("dotenv").config()
 const ORIGIN = process.env.origin || "http://127.0.0.1:5500"
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.port || 3000;
 
 // app.use(cors()) // ეს ყველა პორტს დაუშვებს, ქვედა მხოლოდ ამ ერთს
-app.use(cors({origin: ORIGIN}))
-// app.use(cors({
-//   origin: "https://todo-list-1-bih6.onrender.com"
-// }))
+// app.use(cors({origin: ORIGIN}))
+app.use(cors({
+  origin: "https://todo-list-1-bih6.onrender.com"
+}))
 
 mongoDB()
 
