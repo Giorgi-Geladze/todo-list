@@ -1,7 +1,9 @@
-const url = window.location.hostname.includes("localhost")
+const isLocal = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+const url = isLocal 
     ? "http://localhost:3000/todoApp"
     : "https://todo-list-qdxl.onrender.com/todoApp";
-    
+
+
 
 const todoul = document.querySelector("#todoul")
 const checkbox = document.querySelector(".scales")
@@ -303,26 +305,49 @@ const edit = {
 
 
 
-let isDragging = false; // click vs drag ayrımı
+let isDragging = false;
+let draggedItem = null;
 
 function makeDraggable(li) {
     li.draggable = true;
 
+    // Desktop events
     li.addEventListener("dragstart", () => {
         isDragging = true;
+        draggedItem = li;
         li.classList.add("dragging");
     });
 
     li.addEventListener("dragend", () => {
-        setTimeout(() => isDragging = false, 50); // click engellemek için kısa delay
+        setTimeout(() => isDragging = false, 50);
         li.classList.remove("dragging");
-        saveNewOrder(); // sıralamayı kaydet
+        draggedItem = null;
+        saveNewOrder();
     });
 
-    // li.addEventListener("click", (e) => {
-    //     if (isDragging) return; // sürüklerken click’i yoksay
-    //     completeToggle(li.id, li.classList.contains("completed"));
-    // });
+    // Mobile events
+    li.addEventListener("touchstart", (e) => {
+        draggedItem = li;
+        li.classList.add("dragging");
+    });
+
+    li.addEventListener("touchmove", (e) => {
+        e.preventDefault();
+        const touch = e.touches[0];
+        const list = li.parentElement;
+        const afterElement = getDragAfterElement(list, touch.clientY);
+        if (!afterElement) {
+            list.appendChild(draggedItem);
+        } else {
+            list.insertBefore(draggedItem, afterElement);
+        }
+    });
+
+    li.addEventListener("touchend", () => {
+        li.classList.remove("dragging");
+        draggedItem = null;
+        saveNewOrder();
+    });
 }
 
 function enableDragAndDrop() {
@@ -332,11 +357,11 @@ function enableDragAndDrop() {
         makeDraggable(li);
     });
 
+    // Desktop dragover
     list.addEventListener("dragover", (e) => {
         e.preventDefault();
         const draggingItem = list.querySelector(".dragging");
         const afterElement = getDragAfterElement(list, e.clientY);
-
         if (!afterElement) {
             list.appendChild(draggingItem);
         } else {
@@ -357,14 +382,4 @@ function getDragAfterElement(container, y) {
             return closest;
         }
     }, { offset: Number.NEGATIVE_INFINITY, element: null }).element;
-}
-
-function saveNewOrder() {
-    const ids = [...document.querySelectorAll("#todoul li")].map(li => li.id);
-
-    fetch(`${url}/reorder`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ order: ids })
-    }).catch(err => console.log(err));
 }
