@@ -350,6 +350,7 @@ function makeDraggable(li) {
     });
 }
 
+
 function enableDragAndDrop() {
     const list = document.getElementById("todoul");
 

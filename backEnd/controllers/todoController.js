@@ -93,7 +93,7 @@ async function deletetodo(req, res) {
         const data = await req.params.id
         const response = await todoSchema.findByIdAndDelete(data)
         
-        if (!response.ok) throw new Error("error in deleting")
+        if (!response) throw new Error("error in deleting")
 
         res.status(200).json({
             status: "all todos is deleted!",
@@ -112,7 +112,7 @@ async function deleteAlltodo(req, res) {
     try {
         const response = await todoSchema.deleteMany()
         
-        if (!response.ok) throw new Error("error in deleting")
+        if (!response) throw new Error("error in deleting")
 
         res.status(200).json({
             status: "all todos is deleted!",
@@ -162,7 +162,7 @@ async function edittodo(req, res) {
             text: req.body.text
         })
 
-        if(!response.ok) throw new Error("error in editing")
+        if(!response) throw new Error("error in editing")
         
         res.status(200).json({
             status: "edited succesfully",
