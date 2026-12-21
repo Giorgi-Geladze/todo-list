@@ -9,7 +9,8 @@ const connectDB = async() => {
         
     } catch (error) {
         console.log(`database connection error: ${error}`);
-        process.exit(1)
+        // process.exit(1)
+        // vercel-ისთვის გავთიშოთ, რადგან თუ ერთხელ ვერ დაკავშირდა არც შემდეგ დაკავშირდება
     }
 }
 

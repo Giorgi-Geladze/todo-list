@@ -5,14 +5,13 @@ const mongoDB = require("./config/config")
 const cors = require("cors")
 require("dotenv").config()
 
-const ORIGIN = process.env.origin || "http://127.0.0.1:5500";
-const RENDER_ORIGIN = "https://todo-list-1-bih6.onrender.com";
+const ORIGIN = process.env.ORIGIN || "http://127.0.0.1:5500";
 const PORT = process.env.PORT || 3000;
 const mongoURL = process.env.MONGOURL || "mongodb://localhost:27017/todoApp";
 
 // app.use(cors()) // ეს ყველა პორტს დაუშვებს, ქვედა მხოლოდ ამ ერთს
 app.use(cors({
-    origin: process.env.NODE_ENV === "production" ? RENDER_ORIGIN : ORIGIN
+    origin: ORIGIN
 }));
 
 mongoDB()
