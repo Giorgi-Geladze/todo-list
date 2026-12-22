@@ -2,6 +2,7 @@ const mongoose = require("mongoose")
 require("dotenv").config()
 const mongoURL = process.env.MONGOURL || "mongodb://localhost:27017/todoApp"
 
+
 const connectDB = async() => {
     try {
         await mongoose.connect(mongoURL)
