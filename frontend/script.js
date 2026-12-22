@@ -1,7 +1,7 @@
 const isLocal = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
 const url = isLocal 
     ? "http://localhost:3000/todoApp"
-    : "https://todo-list-qdxl.onrender.com/todoApp";
+    : "https://todo-list-api-two-mu.vercel.app/todoApp";
 
 
 
